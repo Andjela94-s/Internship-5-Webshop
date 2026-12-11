@@ -35,7 +35,7 @@ namespace WebshopApp.Models
             status = newStatus;
             MarkAsUpdated();
         }
-        public override string Describe()
+        protected override string Describe()
         {
             string FormatedPrice = TotalPrice.ToString("0.00", CultureInfo.GetCultureInfo("eu-ES"));
             string StringItem = TotalQuantity switch

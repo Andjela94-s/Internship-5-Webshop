@@ -6,13 +6,13 @@ namespace WebshopApp.Models
         public DateTime CreatedAt { get; }
         public DateTime UpdatedAt { get; protected set; }
 
-        protected BaseEntity()
+        protected BaseEntity(int id)
         {
-            if(Id < 0)
+            if(id < 0)
             {
                 throw new ArgumentException("Id cannot be negative");
             }
-            Id = Id;
+            Id = id;
             CreatedAt = DateTime.UtcNow;
             UpdatedAt = DateTime.UtcNow;
         }
@@ -20,5 +20,6 @@ namespace WebshopApp.Models
         {
             UpdatedAt = DateTime.UtcNow;
         }
+        protected virtual string Describe() => string.Empty;
     }
 }

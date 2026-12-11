@@ -53,7 +53,7 @@ namespace WebshopApp.Models
             Stock += quantity;
             MarkAsUpdated();
         }
-        public override string Describe()
+        protected override string Describe()
         {
             string formattedPrice = Price.ToString("0.00", CultureInfo.GetCultureInfo("eu-ES"));
             return $"[{Id}] {Name} |{Product_Category}| {formattedPrice}EUR |in stock: {Stock}";

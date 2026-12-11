@@ -16,13 +16,13 @@ namespace WebshopApp.Models
     }
     public static class EnumExtensions
     {
-        public static string ToFrienndlyString(this OrderStatus status) => status switch
+        public static string ToFriendlyString(this OrderStatus status) => status switch
         {
             OrderStatus.In_progress => "In Progress",
             OrderStatus.Shipped => "Shipped",
             OrderStatus.Delivered => "Delivered",
             OrderStatus.Canceled => "Canceled",
-            _ => status.ToString()
+            _ => status.Describe()
         };
     }
 }
