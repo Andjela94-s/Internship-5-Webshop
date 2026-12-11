@@ -7,7 +7,7 @@ namespace WebshopApp.Services
         private readonly List<Category> _categories=new();
         private int _nextId = 1;
 
-        public IReadOnlyList<Category> ReachAll() => _categories.AsReadonly();
+        public IReadOnlyList<Category> ReachAll() => _categories.AsReadOnly();
 
         public Category? FetchById(int id) => _categories.FirstOrDefault(c => c.Id == id);
 
@@ -29,8 +29,8 @@ namespace WebshopApp.Services
             _categories.Add(newItem);
             return newItem;
         }
-        public List<Category> FetchByCategory(Category category) =>
-            _categories.Where(c => c.Category.Contains(category, StringComparison.OrdinalIgnoreCase)).ToList();
+        public List<Category> FetchByName(string name) =>
+            _categories.Where(c => c.Name.Contains(name, StringComparison.OrdinalIgnoreCase)).ToList();
 
         public List<Category> FetchByCategory(Category category) =>
             _categories.Where(c => c.Category == category).ToList();

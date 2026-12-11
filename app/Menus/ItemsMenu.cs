@@ -21,7 +21,7 @@ namespace WebshopApp.Menus
                 Console.WriteLine("2. Add New Item");
                 Console.WriteLine("3. Search Items by Category");
                 Console.WriteLine("4. Back to Main Menu");
-                int? choice = InputHelper.ReadPositiveInteger("Select an option: ",1,4);
+                int? choice = InputHelper.ReadIntRange("Select an option: ", 1, 4);
                 switch (choice)
                 {
                     case 1:
@@ -73,7 +73,7 @@ namespace WebshopApp.Menus
             }
             Console.WriteLine("Available Categories:");
             Console.WriteLine("1. Electronics\n2-Perifery\n3-Softwere\n4-Miscellaneous\n ");
-            int? category = InputHelper.ReadPositiveInteger("Choose a category (1-4):",1, 4);
+            int? category = InputHelper.ReadIntRange("Choose a category (1-4):", 1, 4);
             if (category == null)
             {
                 Console.WriteLine("Invalid category.");
@@ -109,7 +109,7 @@ namespace WebshopApp.Menus
         {
             RenderHeader("Search Items");
             Console.WriteLine("Search by:\n1. Name\n2. Category");
-            int? choice = InputHelper.ReadPositiveInteger("Select an option: ", 1, 2);
+            int? choice = InputHelper.ReadIntRange("Select an option: ", 1, 2);
             if(choice == null)
             {
                 Console.WriteLine("Invalid choice.");
@@ -133,7 +133,7 @@ namespace WebshopApp.Menus
             {
                 Console.WriteLine("Available Categories:");
                 Console.WriteLine("1. Electronics\n2-Perifery\n3-Softwere\n4-Miscellaneous\n ");
-                int? category = InputHelper.ReadPositiveInteger("Choose a category (1-4):", 1, 4);
+                int? category = InputHelper.ReadIntRange("Choose a category (1-4):", 1, 4);
                 if (category == null)
                 {
                     Console.WriteLine("Invalid category.");

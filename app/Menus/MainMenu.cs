@@ -23,7 +23,7 @@ namespace WebshopApp.Menus
                 Console.WriteLine("1. Items Menu");
                 Console.WriteLine("2. Orders Menu");
                 Console.WriteLine("3. Exit");
-                int? choice = InputHelper.ReadPositiveInteger("Select an option: ", 1, 3);
+                int? choice = InputHelper.ReadIntRange("Select an option: ", 1, 3);
                 switch (choice)
                 {
                     case 1:

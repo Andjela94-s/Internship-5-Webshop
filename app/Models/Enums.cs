@@ -22,7 +22,7 @@ namespace WebshopApp.Models
             OrderStatus.Shipped => "Shipped",
             OrderStatus.Delivered => "Delivered",
             OrderStatus.Canceled => "Canceled",
-            _ => status.Describe()
+            _ => status.ToString()
         };
     }
 }

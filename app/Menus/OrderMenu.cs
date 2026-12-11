@@ -24,7 +24,7 @@ namespace WebshopApp.Menus
                 Console.WriteLine("2. Create New Order");
                 Console.WriteLine("3. Change Order Status");
                 Console.WriteLine("4. Back to Main Menu");
-                int? choice = InputHelper.ReadPositiveInteger("Select an option: ", 1, 4);
+                int? choice = InputHelper.ReadIntRange("Select an option: ", 1, 4);
                 switch (choice)
                 {
                     case 1:
@@ -125,7 +125,7 @@ namespace WebshopApp.Menus
                     InputHelper.WaitForKeyPress();
                     return;
                 }
-                int? quantity = InputHelper.ReadPositiveInteger($"Enter quantity for {item.Name}" +
+                int? quantity = InputHelper.ReadIntRange($"Enter quantity for {item.Name}" +
                     $" (Available: {remainingStock}): ", 1, remainingStock);
                 if (quantity == null)
                 {

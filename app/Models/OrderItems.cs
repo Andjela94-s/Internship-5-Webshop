@@ -18,7 +18,8 @@ namespace WebshopApp.Models
             {
                 throw new ArgumentException("Item price cannot be negative.");
             }
-            Category = category ?? throw new ArgumentNullException(nameof(category));
+
+            Category = category;
             Quantity = quantity;
             ItemPrice = itemPrice;
         }

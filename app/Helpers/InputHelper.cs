@@ -52,7 +52,7 @@ namespace WebshopApp.Helpers
                 Console.Write(prompt);
                 if (int.TryParse(Console.ReadLine(), out int result))
                 {
-                    return value;
+                    return result;
                 }
                 Console.WriteLine("Error: Please enter a valid positive integer.");
                 if (!AskToRetry())
