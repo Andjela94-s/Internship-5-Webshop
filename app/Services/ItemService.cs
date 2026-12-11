@@ -4,14 +4,14 @@ namespace WebshopApp.Services
 {
     public class ItemService
     {
-        private readonly List<Category> _categories=new();
+        private readonly List<Items> _items=new();
         private int _nextId = 1;
 
-        public IReadOnlyList<Category> ReachAll() => _categories.AsReadOnly();
+        public IReadOnlyList<Items> ReachAll() => _items.AsReadOnly();
 
-        public Category? FetchById(int id) => _categories.FirstOrDefault(c => c.Id == id);
+        public Items? FetchById(int id) => _items.FirstOrDefault(c => c.Id == id);
 
-        public Category AddItem(string name, Category category, decimal price, int stock)
+        public Items AddItem(string name, Category category, decimal price, int stock)
         {
             if (string.IsNullOrWhiteSpace(name) || name.Trim().Length < Items.Min_name_length)
             {
@@ -25,14 +25,14 @@ namespace WebshopApp.Services
             {
                 throw new ArgumentException($"Stock must be at least {Items.Min_stock}.");
             }
-            var newItem = new Category(_nextId++, name.Trim(), category, price, stock);
-            _categories.Add(newItem);
+            var newItem = new Items(_nextId++, name.Trim(), price, category, stock);
+            _items.Add(newItem);
             return newItem;
         }
-        public List<Category> FetchByName(string name) =>
-            _categories.Where(c => c.Name.Contains(name, StringComparison.OrdinalIgnoreCase)).ToList();
+        public List<Items> FetchByName(string name) =>
+            _items.Where(c => c.Name.Contains(name, StringComparison.OrdinalIgnoreCase)).ToList();
 
-        public List<Category> FetchByCategory(Category category) =>
-            _categories.Where(c => c.Category == category).ToList();
+        public List<Items> FetchByCategory(Category category) =>
+            _items.Where(c => c.Product_Category == category).ToList();
     }
 }

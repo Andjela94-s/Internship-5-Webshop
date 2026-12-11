@@ -49,7 +49,7 @@ namespace WebshopApp.Menus
         private void ListAllOrders()
         {
             RenderHeader("All Orders");
-            var orders = _orderService.GetAllOrders();
+            var orders = _orderService.ReachAll();
             if (orders.Count == 0)
             {
                 Console.WriteLine("No orders available.");
@@ -58,7 +58,7 @@ namespace WebshopApp.Menus
             {
                 foreach (var order in orders)
                 {
-                    Console.WriteLine(order);
+                    Console.WriteLine(order.Describe());
                 }
             }
             InputHelper.WaitForKeyPress();
@@ -67,9 +67,9 @@ namespace WebshopApp.Menus
         {
             RenderHeader("Create New Order");
             Console.WriteLine("Available costumers:");
-            foreach (var costumer in _orderService.GetAllCostumers())
+            foreach (var c in _orderService.ReachAllCostumers())
             {
-                Console.WriteLine(costumer);
+                Console.WriteLine(c.Describe());
             }
             int? CostumerId = InputHelper.ReadPositiveInteger("Enter costumer ID: ");
             if (CostumerId == null)
@@ -78,14 +78,14 @@ namespace WebshopApp.Menus
                 InputHelper.WaitForKeyPress();
                 return;
             }
-            var costumer = _orderService.GetCostumerById(CostumerId.Value);
+            var costumer = _orderService.FetchCostumerById(CostumerId.Value);
             if (costumer == null)
             {
                 Console.WriteLine("Costumer not found.");
                 InputHelper.WaitForKeyPress();
                 return;
             }
-            var basket = new Dictionary<Item, int>();
+            var basket = new Dictionary<Items, int>();
             while (true)
             {
                 Console.WriteLine("Available items:");
@@ -95,9 +95,9 @@ namespace WebshopApp.Menus
                     Console.WriteLine("No items available.");
                     break;
                 }
-                foreach (var item in items)
+                foreach (var i in items)
                 {
-                    Console.WriteLine(item);
+                    Console.WriteLine(i.Describe());
                 }
                 int? itemId = InputHelper.ReadPositiveInteger("Enter item ID to add to order (or 0 to finish): ");
                 if (itemId == null)
@@ -110,7 +110,7 @@ namespace WebshopApp.Menus
                 {
                     break;
                 }
-                var item = _itemService.ReachById(itemId.Value);
+                var item = _itemService.FetchById(itemId.Value);
                 if (item == null)
                 {
                     Console.WriteLine("Item not found.");
@@ -145,7 +145,7 @@ namespace WebshopApp.Menus
             try
             {
                 var newOrder = _orderService.CreateOrder(costumer, basket);
-                Console.WriteLine($"Order created successfully: {newOrder}");
+                Console.WriteLine($"Order created successfully: {newOrder.Describe()}");
 
             }
             catch (Exception ex)
@@ -166,7 +166,7 @@ namespace WebshopApp.Menus
             }
             foreach (var order in ActiveOrders)
             {
-                Console.WriteLine(order);
+                Console.WriteLine(order.Describe());
             }
             int? orderId = InputHelper.ReadPositiveInteger("Enter order ID to change status: ");
             if (orderId == null)
@@ -182,7 +182,7 @@ namespace WebshopApp.Menus
                 InputHelper.WaitForKeyPress();
                 return;
             }
-            Console.WriteLine($"Current status: {orderToUpdate.Status}");
+            Console.WriteLine($"Current status: {orderToUpdate.Describe()}");
             Console.WriteLine("Available statuses:");
             foreach (var status in Enum.GetValues(typeof(OrderStatus)))
             {
@@ -198,7 +198,7 @@ namespace WebshopApp.Menus
             var newStatus = (OrderStatus)newStatusValue.Value;
             try
             {
-                _orderService.UpdateOrderStatus(orderToUpdate, newStatus);
+                _orderService.UpdateOrderStatus(orderId.Value, newStatus);
                 Console.WriteLine($"Order status updated successfully to {newStatus}.");
             }
             catch (Exception ex)

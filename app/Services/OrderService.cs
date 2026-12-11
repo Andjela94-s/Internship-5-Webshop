@@ -15,7 +15,7 @@ namespace WebshopApp.Services
         public IReadOnlyList<Order> ReachAll() => _orders.AsReadOnly();
         public Order? FetchById(int id) => _orders.FirstOrDefault(o => o.Id == id);
 
-        public List<Order> FetchActiveOrdersForEditing() => _orders.Where(o => o.Status != OrderStatus.Cancelled).ToList();
+        public List<Order> FetchActiveOrdersForEditing() => _orders.Where(o=> o.status != OrderStatus.Canceled).ToList();
 
         public Costumer AddCostumer(string name, string lastname, string email)
         {
@@ -31,7 +31,7 @@ namespace WebshopApp.Services
                 _costumer.Add(costumer);
                 return costumer;
         }
-        public Order CreateOrder(Costumer costumer, Dictionary<Category, int> chosenItem, DateTime? orderDate = null)
+        public Order CreateOrder(Costumer costumer, Dictionary<Items, int> chosenItem, DateTime? orderDate = null)
         {
             if(chosenItem.Count == 0)
             {
@@ -58,11 +58,11 @@ namespace WebshopApp.Services
     {
         var order = FetchById(orderId) ?? throw new KeyNotFoundException($"Order with ID {orderId} not found.");
 
-        if (order.Status == newStatus)
+        if (order.status == newStatus)
             return;
         order.UpdateStatus(newStatus);
 
-        if(newStatus == OrderStatus.Cancelled)
+        if(newStatus == OrderStatus.Canceled)
         {
             foreach (var orderItem in order.Items)
             {

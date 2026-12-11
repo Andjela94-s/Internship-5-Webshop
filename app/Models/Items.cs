@@ -13,7 +13,7 @@ namespace WebshopApp.Models
         public Category Product_Category { get; private set; }
         public int Stock { get; private set; }
 
-        public Items(int id, string name, string description, decimal price, Category product_Category, int stock) : base(id)
+        public Items(int id, string name, decimal price, Category product_Category, int stock) : base(id)
         {
             if(string.IsNullOrWhiteSpace(name) || name.Trim().Length < Min_name_length)
             {
@@ -53,7 +53,7 @@ namespace WebshopApp.Models
             Stock += quantity;
             MarkAsUpdated();
         }
-        protected override string Describe()
+        public override string Describe()
         {
             string formattedPrice = Price.ToString("0.00", CultureInfo.GetCultureInfo("eu-ES"));
             return $"[{Id}] {Name} |{Product_Category}| {formattedPrice}EUR |in stock: {Stock}";

@@ -19,7 +19,7 @@ namespace WebshopApp.Menus
                 RenderHeader("Items Menu");
                 Console.WriteLine("1. List All Items");
                 Console.WriteLine("2. Add New Item");
-                Console.WriteLine("3. Search Items by Category");
+                Console.WriteLine("3. Search Items");
                 Console.WriteLine("4. Back to Main Menu");
                 int? choice = InputHelper.ReadIntRange("Select an option: ", 1, 4);
                 switch (choice)
@@ -31,7 +31,7 @@ namespace WebshopApp.Menus
                         AddNewItem();
                         break;
                     case 3:
-                        SearchItemsByCategory();
+                        SearchItems();
                         break;
                     case 4:
                         backToMainMenu = true;
@@ -55,7 +55,7 @@ namespace WebshopApp.Menus
             {
                 foreach (var item in items)
                 {
-                    Console.WriteLine(item);
+                    Console.WriteLine(item.Describe());
                 }
             }
             InputHelper.WaitForKeyPress();
@@ -87,7 +87,7 @@ namespace WebshopApp.Menus
                 InputHelper.WaitForKeyPress();
                 return;
             }
-            int? stock = InputHelper.ReadPositiveInteger("Enter item stock quantity: ", 0, int.MaxValue);
+            int? stock = InputHelper.ReadIntRange("Enter item stock quantity: ", 0, int.MaxValue);
             if (stock == null)
             {
                 Console.WriteLine("Invalid stock.");
@@ -96,8 +96,8 @@ namespace WebshopApp.Menus
             }
             try
             {
-                var newItem = _itemService.AddItem(name, new Category(category.Value, name, null, price.Value, stock.Value), price.Value, stock.Value);
-                Console.WriteLine($"Item added successfully: {newItem}");
+                var newItem = _itemService.AddItem(name, (Category)category.Value, price.Value, stock.Value);
+                Console.WriteLine($"Item added successfully: {newItem.Describe()}");
             }
             catch (ArgumentException ex)
             {
@@ -116,7 +116,7 @@ namespace WebshopApp.Menus
                 InputHelper.WaitForKeyPress();
                 return;
             }
-            ListAllItems<Items> results;
+            List <Items> results;
 
             if(choice ==1)
             {
@@ -127,7 +127,7 @@ namespace WebshopApp.Menus
                     InputHelper.WaitForKeyPress();
                     return;
                 }
-                results = _itemService.SearchByName(name);
+                results = _itemService.FetchByName(name);
             }
             else
             {
@@ -140,12 +140,12 @@ namespace WebshopApp.Menus
                     InputHelper.WaitForKeyPress();
                     return;
                 }
-                results = _itemService.SearchByCategory(new Category(category.Value, "", null, 0, 0));
+                results = _itemService.FetchByCategory((Category)category.Value);
             }
             Console.WriteLine($"Found {results.Count} item(s):");
             foreach (var item in results)
             {
-                Console.WriteLine($" - {item.Name} (${item.Price:F2})");
+                Console.WriteLine(item.Describe());
             }
             InputHelper.WaitForKeyPress();
         }

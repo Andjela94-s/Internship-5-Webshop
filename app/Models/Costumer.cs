@@ -26,7 +26,7 @@ namespace WebshopApp.Models
             LastName = lastName.Trim();
             Email = email.Trim();
         }
-        protected override string Describe()
+        public override string Describe()
         {
             return $"[{Id}] {FullName} | {Email}";
         }

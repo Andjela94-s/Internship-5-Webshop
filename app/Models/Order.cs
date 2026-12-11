@@ -14,28 +14,30 @@ namespace WebshopApp.Models
         public decimal TotalPrice => _Items.Sum(item => item.TotalPrice);
         public int TotalQuantity => _Items.Count;
 
-        public Order(int id, Costumer costumer, DateTime date_of_Purchase, OrderStatus status, List<OrderItems> items) : base(id)
+        public Order(int id, Costumer costumer, List<OrderItems> items, DateTime? date_of_Purchase = null) : base(id)
         {
-            if(Items == null || Items.Count == 0)
-            {
+            if (items == null || items.Count == 0)
                 throw new ArgumentException("Order must contain at least one item.");
-            }
 
             this.costumer = costumer ?? throw new ArgumentNullException(nameof(costumer));
             Date_of_Purchase = date_of_Purchase ?? DateTime.Now;
-            this.status = status.InProgress;
+            status = OrderStatus.In_progress;
             _Items = items;
         }
         public void UpdateStatus(OrderStatus newStatus)
         {
-            if (newStatus == OrderStatus.InProgress && status != OrderStatus.InProgress)
+            if(status == OrderStatus.Canceled)
+            {
+                throw new InvalidOperationException("Cannot change status of a canceled order.");
+            }
+            if (newStatus == OrderStatus.In_progress && status != OrderStatus.In_progress)
             {
                 throw new InvalidOperationException("Cannot revert to InProgress status.");
             }
             status = newStatus;
             MarkAsUpdated();
         }
-        protected override string Describe()
+        public override string Describe()
         {
             string FormatedPrice = TotalPrice.ToString("0.00", CultureInfo.GetCultureInfo("eu-ES"));
             string StringItem = TotalQuantity switch

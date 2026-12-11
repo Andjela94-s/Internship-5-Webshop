@@ -20,6 +20,6 @@ namespace WebshopApp.Models
         {
             UpdatedAt = DateTime.UtcNow;
         }
-        protected virtual string Describe() => string.Empty;
+        public abstract string Describe();
     }
 }
