@@ -26,4 +26,4 @@ CREATE DATABASE webshop;
 
 ### 3. Copy and paste schema.sql into your database
 
-### 4. Copy: category.sql to insert categories, customer.sql to insert customers, orders.sql to insert orders, item.sql to insert items and items_in_order.sql to insert items contained in orders.
+### 4. Copy from seed folder: category.sql to insert categories, customer.sql to insert customers, orders.sql to insert orders, item.sql to insert items and items_in_order.sql to insert items contained in orders.
