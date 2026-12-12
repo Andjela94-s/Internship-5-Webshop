@@ -1,0 +1,29 @@
+1.Što je indeks i kako ubrzava upit? Navedite dva stupca u svojoj bazi na koja biste stavili indeks i objasnite zašto baš na njih.
+Indeks je struktura u obliku B-TREE koja ubrzava upite jer su podaci u njoj sortirani.
+Stavila bi indekse na:
+*Orders(date_of_purchase) jer se najčešće filtriraju po datumu
+*Items_in_order(item_id) jer se po stavkama računa cijena narudžbe
+
+2.Objasnite kardinalnost na primjeru iz svoje baze. Na kojem stupcu indeks ima smisla, a na kojem (npr. status narudžbe) često ne pomaže i zašto?
+Kardinalnost je broj jedinstvenih vrijednosti u stupcu u odnosu na broj redaka.
+Imalo bi smisla na stupcu Customer(email) jer svi imaju unikatni email.
+Ne bi imalo smisla na status narudžbe jer ima samo 4 vrijednosti.
+
+3.Čemu služi EXPLAIN ANALYZE? Što znači Seq Scan, a što Index Scan u planu izvršavanja i kako po planu vidite da je indeks stvarno pomogao?
+EXPLAIN ANALYZE služi za prikaz plana izvršavanja upita i vremena za izvršavanja.
+SEQ SCAN je Sequential Scan i to znači da baza čita cijelu tablicu od prvog do zadnjeg retka.
+Index Scan skače na tražene retke.
+Vidimo da je indeks pomogao jer će u planu izvršavanja pisati 'Index scan',a vrijednosti cost i Execution time će bit manje.
+
+4.Zašto ne bi dodali indexe na sve stupce, je li bi to ubrzalo rad cijele baze? Što se događa s INSERT i UPDATE operacijama kad tablica ima puno indeksa?
+Zato što indeksi zauzimaju mjesto na disku i u radnoj memoriji.
+Kod INSERT ili UPDATE baza mora promijeniti podatke i ažurirati indekse i poredat ih što je usporava.
+
+5.Što je transakcija? Navedite konkretan primjer u ovom webshopu gdje je transakcija obavezna.
+Transakcija je grupa operacija koje se izvršavaju kao jedna cjelina.
+Transakcija je obavezna u kreiranju nove narudžbe.
+
+6.Čemu služe VACUUM i autovacuum i zašto uopće nastaju „mrtvi“ redci u bazi?
+VACUUM služi za uklanjanje mrtvih redaka i oslobađanje prostora za upotrebu.
+autovacuum to radi automatski u pozadini, pa ga ne treba ručno pozvati.
+mrtvi redci nastaju kada UPDATE-amo ili DELETE-amo tablicu, stari se redci odma ne obrišu nego postanu nevidljivi, ali idalje zauzimaju prostor.
